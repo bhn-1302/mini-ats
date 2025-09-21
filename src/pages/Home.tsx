@@ -19,18 +19,18 @@ export const Home = () => {
   const [filter, setFilter] = useState("all");
   const [editingJob, setEditingJob] = useState<Job | null>(null);
 
+  // Carregar do LocalStorage ao iniciar
   useEffect(() => {
     try {
       const storedJobs = localStorage.getItem("jobs");
-      if (storedJobs) {
-        setJobs(JSON.parse(storedJobs));
-      }
+      if (storedJobs) setJobs(JSON.parse(storedJobs));
     } catch (error) {
       console.error("Erro ao carregar jobs do localStorage:", error);
       setJobs([]);
     }
   }, []);
 
+  // Salvar jobs no LocalStorage sempre que mudar
   useEffect(() => {
     try {
       localStorage.setItem("jobs", JSON.stringify(jobs));
@@ -87,12 +87,15 @@ export const Home = () => {
         ))}
       </div>
 
+      {/* Botão principal de adicionar vaga */}
       <AddJobButton
         onClick={() => {
           setEditingJob(null);
           setShowForm(!showForm);
         }}
       />
+
+      {/* Formulário de adicionar/editar vaga */}
       {showForm && (
         <JobForm
           onAddJob={addJob}
@@ -101,14 +104,11 @@ export const Home = () => {
         />
       )}
 
+      {/* Lista de candidaturas */}
       <JobList
         candidaturas={filteredJobs}
         onRemoveJob={removeJob}
         onEditJob={handleEditJob}
-        onAddClick={() => {
-          setEditingJob(null);
-          setShowForm(true);
-        }}
       />
     </div>
   );
