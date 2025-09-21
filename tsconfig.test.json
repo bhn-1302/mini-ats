@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx", // 👈 garante suporte a JSX
+    "esModuleInterop": true // 👈 elimina o warning do ts-jest
+  },
+  "include": ["src", "src/**/*.test.tsx", "src/**/*.test.ts"]
+}
